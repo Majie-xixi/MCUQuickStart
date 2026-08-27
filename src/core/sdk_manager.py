@@ -40,10 +40,26 @@ class SDKManager:
         # Try direct search first
         result = self._search_sdk_dir(base, sdk_subdir)
         if result:
-            return result
+            return str(self._prepare_sdk_dir(Path(result), sdk_subdir))
         # Not found — try auto-extracting archives
         self._auto_extract(base)
-        return self._search_sdk_dir(base, sdk_subdir)
+        result = self._search_sdk_dir(base, sdk_subdir)
+        if result:
+            return str(self._prepare_sdk_dir(Path(result), sdk_subdir))
+        return None
+
+    def _prepare_sdk_dir(self, sdk_dir: Path, sdk_subdir: str) -> Path:
+        """Return the real SDK directory, expanding nested vendor archives if needed."""
+        prefix = sdk_subdir.lower()
+        self._auto_extract(sdk_dir)
+
+        nested = [
+            child for child in sdk_dir.iterdir()
+            if child.is_dir() and child.name.lower().startswith(prefix)
+        ]
+        if nested:
+            return nested[0]
+        return sdk_dir
 
     @staticmethod
     def _search_sdk_dir(base: Path, sdk_subdir: str) -> str | None:

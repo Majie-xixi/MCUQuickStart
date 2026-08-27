@@ -729,10 +729,18 @@ class ProjectGenerator:
             elif "STM32" in family:
                 hxtal_defines = f",HSE_VALUE={hxtal_hz}"
 
+        device = chip_config.get("device", chip_name)
+        register_file = config.get(
+            "register_file",
+            f"$$Device:{device}$Device\\Include\\{chip_config.get('device_header', '')}",
+        ).replace("{{DEVICE}}", device)
+        svd_file = chip_config.get("svd_file", config.get("svd_file", "")).replace("{{DEVICE}}", device)
+
         variables = {
             "PROJECT_NAME": project_name,
-            "CHIP": chip_config.get("device", chip_name),
-            "DEVICE": chip_config.get("device", chip_name),
+            "CHIP": device,
+            "DEVICE": device,
+            "DEVICE_HEADER": chip_config.get("device_header", ""),
             "DEVICE_HEADER_BARE": chip_config.get("device_header", "").replace(".h", ""),
             "DEVICE_DEFINE": device_define,
             "CPU_TYPE": config.get("cpu_type", ""),
@@ -754,8 +762,11 @@ class ProjectGenerator:
             "PACK_ID": chip_config.get("pack_id", ""),
             "STARTUP_FILE": startup,
             "FLASH_DRIVER": flash_driver,
+            "FLASH_LENGTH": f"{flash_kb * 1024:06X}",
             "FWLIB_FILES": self._scan_fwlib_files(output_dir, chip_config.get("fwlib_exclude")),
             "HXTAL_DEFINES": hxtal_defines,
+            "REGISTER_FILE": register_file,
+            "SVD_FILE": svd_file,
             # Microlib must be OFF for RT-Thread's $Sub$$main/$Super$$main linker mechanism
             "USE_MICROLIB": "0" if use_rtt else "1",
         }

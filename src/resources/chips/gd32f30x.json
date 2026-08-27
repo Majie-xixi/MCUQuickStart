@@ -1,0 +1,110 @@
+{
+  "GD32F30x": {
+    "family": "GD32F30x",
+    "core": "Cortex-M4",
+    "vendor": "GigaDevice",
+    "sdk_key": "SDK_ROOT",
+    "sdk_subdir": "GD32F30x_Firmware_Library",
+    "pack_id": "GigaDevice.GD32F30x_DFP",
+    "device_header": "gd32f30x.h",
+    "conf_header": "gd32f30x_libopt.h",
+    "use_stdperiph_driver": true,
+    "cmsis": {
+      "core_headers": ["core_cm4.h", "core_cm4_simd.h", "core_cmFunc.h", "core_cmInstr.h"],
+      "device_path": "GD/GD32F30x",
+      "system_source": "system_gd32f30x.c",
+      "startup_path": "GD/GD32F30x/Source/ARM",
+      "firmware_include": "GD32F30x_standard_peripheral/Include",
+      "firmware_source": "GD32F30x_standard_peripheral/Source"
+    },
+    "optional_libs": {
+      "freertos": {
+        "sdk_subdir": "FreeRTOS",
+        "heap": "heap_4.c",
+        "core_files": ["croutine.c", "event_groups.c", "list.c", "queue.c", "stream_buffer.c", "tasks.c", "timers.c"],
+        "port_map": {
+          "Cortex-M3": "portable/RVDS/ARM_CM3",
+          "Cortex-M4": "portable/RVDS/ARM_CM4F"
+        },
+        "systick_clock_div": 1
+      },
+      "rtt_nano": {
+        "sdk_subdir": "rt-thread",
+        "core_files": [
+          "clock.c", "components.c", "cpu.c", "device.c",
+          "idle.c", "ipc.c", "irq.c", "kservice.c",
+          "mem.c", "memheap.c", "mempool.c", "object.c",
+          "scheduler.c", "signal.c", "slab.c", "thread.c", "timer.c"
+        ],
+        "port_map": {
+          "Cortex-M3": "libcpu/arm/cortex-m3",
+          "Cortex-M4": "libcpu/arm/cortex-m4"
+        }
+      }
+    },
+    "config": {
+      "ram_start": "0x20000000",
+      "rom_start": "0x08000000",
+      "cpu_type": "Cortex-M4",
+      "cpu_flags": "FPU2",
+      "clock": "12000000",
+      "hxtal_hz": 8000000,
+      "sim_dll": "SARMCM3.DLL",
+      "target_dll": "SARMCM3.DLL",
+      "sim_dlg_dll": "DCM.DLL",
+      "target_dlg_dll": "TCM.DLL",
+      "dlg_arguments": "-pCM4",
+      "svd_file": "$$Device:{{DEVICE}}$SVD\\GD32F30x_HD.svd"
+    },
+    "chips": {
+      "GD32F303CCT6": {
+        "device": "GD32F303CC",
+        "define": "GD32F30X_HD",
+        "ram_kb": 48,
+        "flash_kb": 256,
+        "startup": "startup_gd32f30x_hd.s",
+        "flash_driver": "GD32F30x_HD"
+      },
+      "GD32F303RCT6": {
+        "device": "GD32F303RC",
+        "define": "GD32F30X_HD",
+        "ram_kb": 48,
+        "flash_kb": 256,
+        "startup": "startup_gd32f30x_hd.s",
+        "flash_driver": "GD32F30x_HD"
+      },
+      "GD32F303RET6": {
+        "device": "GD32F303RE",
+        "define": "GD32F30X_HD",
+        "ram_kb": 64,
+        "flash_kb": 512,
+        "startup": "startup_gd32f30x_hd.s",
+        "flash_driver": "GD32F30x_HD"
+      },
+      "GD32F303VCT6": {
+        "device": "GD32F303VC",
+        "define": "GD32F30X_HD",
+        "ram_kb": 48,
+        "flash_kb": 256,
+        "startup": "startup_gd32f30x_hd.s",
+        "flash_driver": "GD32F30x_HD"
+      },
+      "GD32F303VET6": {
+        "device": "GD32F303VE",
+        "define": "GD32F30X_HD",
+        "ram_kb": 64,
+        "flash_kb": 512,
+        "startup": "startup_gd32f30x_hd.s",
+        "flash_driver": "GD32F30x_HD"
+      },
+      "GD32F303ZET6": {
+        "device": "GD32F303ZE",
+        "define": "GD32F30X_HD",
+        "ram_kb": 64,
+        "flash_kb": 512,
+        "startup": "startup_gd32f30x_hd.s",
+        "flash_driver": "GD32F30x_HD"
+      }
+    }
+  }
+}
