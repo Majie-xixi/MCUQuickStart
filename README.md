@@ -37,13 +37,14 @@ MCUQuickStart turns that setup work into a few selections in a GUI.
 
 ## Supported Chips
 
-37 models across 4 families:
+43 models across 5 families:
 
 | Series | Core | Vendor | Models |
 | --- | --- | --- | --- |
 | STM32F10x | Cortex-M3 | STMicroelectronics | 9 |
 | STM32F4xx | Cortex-M4 | STMicroelectronics | 6 |
 | GD32F10x | Cortex-M3 | GigaDevice | 8 |
+| GD32F30x | Cortex-M4 | GigaDevice | 6 |
 | GD32F4xx | Cortex-M4 | GigaDevice | 14 |
 
 ## Project Templates
@@ -73,6 +74,7 @@ Place these official SDK packages under the same SDK root directory:
 | `STM32F10x_StdPeriph_Lib` | STM32F1 projects |
 | `STM32F4xx_DSP_StdPeriph_Lib` | STM32F4 projects |
 | `GD32F10x_Firmware_Library` | GD32F1 projects |
+| `GD32F30x_Firmware_Library` | GD32F30x / GD32F303 projects |
 | `GD32F4xx_Firmware_Library` | GD32F4 projects |
 | FreeRTOS Kernel V10.x | Optional FreeRTOS projects |
 | RT-Thread Nano V3.x | Optional RT-Thread Nano projects |
@@ -88,6 +90,12 @@ The tool searches common SDK layouts automatically. Archives in the SDK root can
 - Use CLion or VS Code with chips whose official examples are Keil-first
 
 ## Version Highlights
+
+### v1.4.0
+
+- GD32F30x / GD32F303 project generation
+- Correct GD32F303 HD target macros, startup file, SVD, and flash algorithm
+- Better SDK resolution for nested vendor archive packages
 
 ### v1.3.0
 

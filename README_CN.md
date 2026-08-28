@@ -37,13 +37,14 @@ MCUQuickStart 的目标就是把这些重复工作变成几个清晰的选项。
 
 ## 支持芯片
 
-目前支持 4 个系列，共 37 个型号：
+目前支持 5 个系列，共 43 个型号：
 
 | 系列 | 内核 | 厂商 | 型号数 |
 | --- | --- | --- | --- |
 | STM32F10x | Cortex-M3 | STMicroelectronics | 9 |
 | STM32F4xx | Cortex-M4 | STMicroelectronics | 6 |
 | GD32F10x | Cortex-M3 | GigaDevice | 8 |
+| GD32F30x | Cortex-M4 | GigaDevice | 6 |
 | GD32F4xx | Cortex-M4 | GigaDevice | 14 |
 
 ## 工程模板
@@ -73,6 +74,7 @@ MCUQuickStart 的目标就是把这些重复工作变成几个清晰的选项。
 | `STM32F10x_StdPeriph_Lib` | STM32F1 工程 |
 | `STM32F4xx_DSP_StdPeriph_Lib` | STM32F4 工程 |
 | `GD32F10x_Firmware_Library` | GD32F1 工程 |
+| `GD32F30x_Firmware_Library` | GD32F30x / GD32F303 工程 |
 | `GD32F4xx_Firmware_Library` | GD32F4 工程 |
 | FreeRTOS Kernel V10.x | 可选，FreeRTOS 工程 |
 | RT-Thread Nano V3.x | 可选，RT-Thread Nano 工程 |
@@ -88,6 +90,12 @@ MCUQuickStart 的目标就是把这些重复工作变成几个清晰的选项。
 - 官方示例偏 Keil，但你想用 CLion / VS Code 写代码
 
 ## 版本亮点
+
+### v1.4.0
+
+- 新增 GD32F30x / GD32F303 工程生成
+- 修正 GD32F303 HD 目标宏、启动文件、SVD 和 Flash 下载算法
+- 改进嵌套厂商 SDK 压缩包的自动识别
 
 ### v1.3.0
 
